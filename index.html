@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RikChat Nearby — Kenalan di Sekitarmu</title>
+<meta name="description" content="RikChat Nearby: temukan orang di sekitarmu, ngobrol, dan lihat momen mereka. Aplikasi chat gaya iOS clear glass oleh Thoriq Ichsani dari Temanggung.">
+<meta name="theme-color" content="#eaf4ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300c6ff'/%3E%3Cstop offset='1' stop-color='%237b2ff7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M28 32h44v30H46l-12 12v-12h-6z' fill='white'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#101828;--muted:#5b6b82;--blue:#007aff;--violet:#7b2ff7;--pink:#ff2d92;--green:#30d158;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.72);--stroke:rgba(255,255,255,.75);--shadow:0 18px 45px rgba(31,64,140,.18)}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#dceeff;min-height:100dvh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,#e8f6ff 0%,#f3eaff 45%,#ffeef7 100%)}
+.blob{position:fixed;border-radius:50%;filter:blur(55px);opacity:.75;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#6fd3ff;top:-110px;left:-90px}
+.b2{width:300px;height:300px;background:#c9a7ff;top:22%;right:-130px;animation-delay:-4s}
+.b3{width:280px;height:280px;background:#ffb3d9;bottom:-100px;left:12%;animation-delay:-8s}
+.b4{width:200px;height:200px;background:#a8ffd8;bottom:26%;right:6%;animation-delay:-2s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(28px,36px) scale(1.12)}}
+.phone{max-width:430px;margin:0 auto;min-height:100dvh;position:relative;padding:18px 16px 118px}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--stroke);box-shadow:var(--shadow)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#00c6ff,#7b2ff7);display:grid;place-items:center;box-shadow:0 10px 22px rgba(80,60,255,.35)}
+.logo svg{width:23px;height:23px}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--stroke);background:var(--glass2);backdrop-filter:blur(18px);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.iconbtn svg{width:20px;height:20px}
+h1.big{font-size:36px;line-height:1.05;letter-spacing:-.035em;margin:16px 2px 4px;font-weight:800}
+.sub{color:var(--muted);margin:0 2px 16px;font-size:15px;line-height:1.45}
+.loc{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:650;color:#175cd3}
+.loc svg{width:15px;height:15px}
+.search{display:flex;align-items:center;gap:9px;border-radius:999px;padding:12px 16px;margin:14px 0 12px}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.search input{border:0;outline:0;background:transparent;font:inherit;font-size:16px;width:100%;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--stroke);background:var(--glass);backdrop-filter:blur(16px);padding:9px 15px;border-radius:999px;font:inherit;font-size:14px;font-weight:650;cursor:pointer;color:var(--ink);transition:.25s}
+.chip.on{background:linear-gradient(135deg,#007aff,#7b2ff7);color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(70,80,255,.35)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{border-radius:28px;padding:16px 14px;text-align:left;cursor:pointer;transition:transform .25s;color:var(--ink);font:inherit;width:100%}
+.card:active{transform:scale(.97)}
+.ava{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;color:#fff;font-size:27px;font-weight:800;position:relative;margin-bottom:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(40,60,140,.22)}
+.dot{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:var(--green);border:3px solid #fff}
+.dot.off{background:#c4cdd9}
+.card h3{margin:0;font-size:17px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--muted);font-size:13px;margin:3px 0 7px;display:flex;align-items:center;gap:4px}
+.meta svg{width:13px;height:13px}
+.bio{font-size:13.5px;line-height:1.4;color:#344054;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.tag{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(0,122,255,.12);color:#175cd3}
+.empty{text-align:center;color:var(--muted);padding:44px 20px;border-radius:28px;font-size:15px;line-height:1.5}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chatrow{display:flex;gap:13px;align-items:center;width:100%;text-align:left;border-radius:26px;padding:14px;margin-bottom:11px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .2s}
+.chatrow:active{transform:scale(.985)}
+.chatrow .ava{width:56px;height:56px;border-radius:19px;font-size:21px;margin:0;flex:none}
+.chatrow .grow{flex:1;min-width:0}
+.chatrow h3{margin:0;font-size:16.5px;display:flex;justify-content:space-between;gap:8px}
+.chatrow h3 time{font-size:12px;color:var(--muted);font-weight:550;flex:none}
+.chatrow p{margin:3px 0 0;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--pink);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+.moment{border-radius:30px;padding:16px;margin-bottom:15px}
+.mhead{display:flex;gap:11px;align-items:center;margin-bottom:12px}
+.mhead .ava{width:48px;height:48px;border-radius:16px;font-size:18px;margin:0}
+.mhead h3{margin:0;font-size:16px}
+.mhead span{color:var(--muted);font-size:13px}
+.mtext{font-size:15.5px;line-height:1.5;margin:0 0 12px}
+.mmedia{height:190px;border-radius:23px;display:grid;place-items:center;color:rgba(255,255,255,.95);margin-bottom:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.mmedia svg{width:54px;height:54px;opacity:.92}
+.mactions{display:flex;gap:9px}
+.abtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--stroke);background:rgba(255,255,255,.6);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.abtn svg{width:18px;height:18px}
+.abtn.liked{color:#e0115f;background:rgba(255,45,146,.13)}
+.comments{margin-top:12px;display:grid;gap:8px}
+.comment{background:rgba(255,255,255,.55);border-radius:16px;padding:9px 12px;font-size:14px;line-height:1.4}
+.comment b{font-size:13.5px}
+.cform{display:flex;gap:8px;margin-top:11px}
+.cform input{flex:1;border:1px solid var(--stroke);background:rgba(255,255,255,.65);border-radius:999px;padding:11px 15px;font:inherit;font-size:15px;outline:0;min-width:0}
+.sendbtn{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,#007aff,#7b2ff7);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 20px rgba(70,80,255,.35)}
+.sendbtn svg{width:19px;height:19px}
+.profilecard{border-radius:32px;padding:24px 20px;text-align:center;margin-bottom:14px}
+.profilecard .ava{width:96px;height:96px;border-radius:32px;font-size:37px;margin:0 auto 13px}
+.profilecard h2{margin:0;font-size:25px;letter-spacing:-.03em}
+.profilecard p{color:var(--muted);margin:6px 0 0;line-height:1.5;font-size:15px}
+.stats{display:flex;justify-content:center;gap:30px;margin-top:18px}
+.stats div{text-align:center}.stats b{font-size:19px;display:block}.stats span{font-size:12.5px;color:var(--muted)}
+.group{border-radius:28px;padding:6px 16px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(16,24,40,.07);font-size:15.5px}
+.row:last-child{border-bottom:0}
+.row small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+.switch{width:52px;height:32px;flex:none;border-radius:999px;border:0;background:#d4dce8;position:relative;cursor:pointer;transition:.25s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 3px 9px rgba(0,0,0,.22);transition:.25s}
+.switch.on{background:var(--green)}
+.switch.on::after{left:23px}
+.field{margin-bottom:13px;text-align:left}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 7px 4px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--stroke);background:rgba(255,255,255,.68);border-radius:18px;padding:14px 16px;font:inherit;font-size:16px;outline:0;color:var(--ink)}
+.primary{width:100%;border:0;border-radius:999px;padding:16px;font:inherit;font-size:16.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#007aff,#7b2ff7);cursor:pointer;box-shadow:0 14px 28px rgba(70,80,255,.38);transition:transform .2s}
+.primary:active{transform:scale(.98)}
+.ghost{width:100%;border:1px solid var(--stroke);border-radius:999px;padding:15px;font:inherit;font-size:15.5px;font-weight:750;background:rgba(255,255,255,.6);cursor:pointer;color:#d92d20;margin-bottom:14px}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(398px,calc(100vw - 28px));border-radius:999px;padding:8px;display:flex;z-index:40;background:rgba(255,255,255,.58);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border:1px solid var(--stroke);box-shadow:0 22px 50px rgba(31,64,140,.28)}
+.tab{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 2px 7px;font:inherit;font-size:11.5px;font-weight:700;color:#667085;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;transition:.25s}
+.tab svg{width:23px;height:23px}
+.tab.on{background:linear-gradient(135deg,rgba(0,122,255,.92),rgba(123,47,247,.92));color:#fff;box-shadow:0 10px 22px rgba(70,80,255,.38)}
+.tab .badge{position:absolute;top:4px;right:calc(50% - 24px);min-width:18px;height:18px;font-size:11px}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(20,32,60,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:flex-end;justify-content:center}
+.overlay.on{display:flex}
+.sheet{width:min(430px,100vw);max-height:92dvh;overflow:auto;border-radius:36px 36px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));background:rgba(248,251,255,.82);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);border:1px solid var(--stroke);animation:up .38s cubic-bezier(.2,.9,.25,1)}
+@keyframes up{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:99px;background:rgba(16,24,40,.22);margin:2px auto 16px}
+.sheet .ava{width:104px;height:104px;border-radius:34px;font-size:40px;margin:0 auto 13px}
+.sheet h2{text-align:center;margin:0;font-size:26px;letter-spacing:-.03em}
+.sheet .center{text-align:center;color:var(--muted);line-height:1.55;margin:8px 6px 18px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.two button{border:1px solid var(--stroke);background:rgba(255,255,255,.65);border-radius:999px;padding:14px;font:inherit;font-weight:750;cursor:pointer;color:var(--ink)}
+.two button.danger{color:#d92d20}
+.room{position:fixed;inset:0;z-index:70;display:none;justify-content:center}
+.room.on{display:flex}
+.roombox{width:min(430px,100vw);height:100dvh;display:flex;flex-direction:column;background:linear-gradient(165deg,rgba(232,246,255,.88),rgba(243,234,255,.88),rgba(255,238,247,.9));backdrop-filter:blur(24px)}
+.rhead{display:flex;align-items:center;gap:11px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);backdrop-filter:blur(22px)}
+.rhead .ava{width:46px;height:46px;border-radius:15px;font-size:17px;margin:0}
+.rhead h3{margin:0;font-size:17px}
+.rhead span{font-size:13px;color:var(--muted)}
+.msgs{flex:1;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:78%;padding:11px 15px;border-radius:23px;font-size:15.5px;line-height:1.45;animation:fade .3s;word-break:break-word}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#007aff,#7b2ff7);color:#fff;border-bottom-right-radius:7px;box-shadow:0 10px 22px rgba(70,80,255,.3)}
+.msg.them{align-self:flex-start;background:rgba(255,255,255,.78);border:1px solid var(--stroke);border-bottom-left-radius:7px}
+.msg time{display:block;font-size:11px;opacity:.72;margin-top:4px;text-align:right}
+.typing{align-self:flex-start;background:rgba(255,255,255,.8);border:1px solid var(--stroke);border-radius:23px;border-bottom-left-radius:7px;padding:13px 16px;display:none;gap:5px}
+.typing.on{display:flex}
+.typing i{width:8px;height:8px;border-radius:50%;background:#98a2b3;animation:bounce 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.composer{display:flex;gap:9px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.5);backdrop-filter:blur(22px);border-top:1px solid rgba(255,255,255,.7)}
+.composer input{flex:1;border:1px solid var(--stroke);background:rgba(255,255,255,.8);border-radius:999px;padding:13px 17px;font:inherit;font-size:16px;outline:0;min-width:0}
+.onboard{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.onboard.on{display:flex}
+.ocard{width:min(398px,100%);border-radius:38px;padding:30px 24px;background:rgba(255,255,255,.66);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);border:1px solid var(--stroke);box-shadow:var(--shadow);animation:up .45s cubic-bezier(.2,.9,.25,1);max-height:94dvh;overflow:auto}
+.ocard .logo{width:66px;height:66px;border-radius:21px;margin:0 auto 16px}
+.ocard .logo svg{width:37px;height:37px}
+.ocard h2{text-align:center;font-size:29px;letter-spacing:-.035em;margin:0}
+.ocard>p{text-align:center;color:var(--muted);line-height:1.55;margin:9px 4px 22px}
+.seg{display:flex;background:rgba(16,24,40,.07);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:11px;font:inherit;font-weight:700;cursor:pointer;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 5px 14px rgba(16,24,40,.14)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:90;background:rgba(16,24,40,.88);color:#fff;padding:13px 19px;border-radius:999px;font-size:14.5px;font-weight:650;opacity:0;pointer-events:none;transition:.35s;max-width:calc(100vw - 36px);text-align:center;backdrop-filter:blur(14px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.credit{text-align:center;color:var(--muted);font-size:12.5px;margin:20px 10px 0;line-height:1.6}
+@media(max-width:350px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:13px 11px}h1.big{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+
+<main class="phone">
+  <div class="topbar">
+    <div class="brand"><span class="logo" id="logo1"></span>RikChat Nearby</div>
+    <button class="iconbtn" id="bellBtn" aria-label="Notifikasi"></button>
+  </div>
+
+  <section class="view on" id="view-nearby">
+    <h1 class="big">Orang di<br>sekitarmu</h1>
+    <p class="sub">Temukan kenalan baru di dekatmu, lihat profilnya, lalu mulai ngobrol.</p>
+    <span class="loc glass" id="locPill"></span>
+    <div class="search glass"><span id="searchIcon"></span><input id="searchInput" placeholder="Cari nama atau kota"></div>
+    <div class="chips" id="filterChips">
+      <button class="chip on" data-f="all">Semua</button>
+      <button class="chip" data-f="Perempuan">Perempuan</button>
+      <button class="chip" data-f="Laki-laki">Laki-laki</button>
+      <button class="chip" data-f="online">Online saja</button>
+    </div>
+    <div class="grid" id="peopleGrid"></div>
+  </section>
+
+  <section class="view" id="view-chats">
+    <h1 class="big">Chat</h1>
+    <p class="sub">Obrolanmu tersimpan di perangkat ini.</p>
+    <div id="chatList"></div>
+  </section>
+
+  <section class="view" id="view-discover">
+    <h1 class="big">Temukan</h1>
+    <p class="sub">Momen terbaru dari orang-orang di sekitarmu.</p>
+    <div id="moments"></div>
+  </section>
+
+  <section class="view" id="view-profile">
+    <h1 class="big">Profil</h1>
+    <p class="sub">Atur tampilan dan privasimu.</p>
+    <div class="profilecard glass" id="myCard"></div>
+    <div class="group glass">
+      <div class="field" style="padding-top:14px"><label>Nama</label><input id="editName"></div>
+      <div class="field"><label>Kota</label><input id="editCity"></div>
+      <div class="field"><label>Bio</label><textarea id="editBio" rows="2"></textarea></div>
+      <button class="primary" id="saveProfile" style="margin-bottom:16px">Simpan Profil</button>
+    </div>
+    <div class="group glass" id="settingsGroup"></div>
+    <button class="ghost" id="resetBtn">Keluar dan Atur Ulang</button>
+    <p class="credit">RikChat Nearby oleh Thoriq Ichsani — Temanggung, Jawa Tengah, Indonesia.<br>Versi demo: pengguna di sekitar adalah contoh simulasi.</p>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar"></nav>
+
+<div class="overlay" id="sheetOverlay"><div class="sheet" id="sheetBox"></div></div>
+
+<div class="room" id="room">
+  <div class="roombox">
+    <div class="rhead">
+      <button class="iconbtn" id="roomBack" aria-label="Kembali"></button>
+      <div id="roomAva"></div>
+      <div style="flex:1;min-width:0"><h3 id="roomName"></h3><span id="roomStatus"></span></div>
+      <button class="iconbtn" id="roomMore" aria-label="Lainnya"></button>
+    </div>
+    <div class="msgs" id="msgs"><div class="typing" id="typing"><i></i><i></i><i></i></div></div>
+    <form class="composer" id="composer">
+      <input id="msgInput" placeholder="Tulis pesan" autocomplete="off">
+      <button class="sendbtn" type="submit" aria-label="Kirim" id="sendBtn"></button>
+    </form>
+  </div>
+</div>
+
+<div class="onboard" id="onboard">
+  <div class="ocard">
+    <div class="logo" id="logo2"></div>
+    <h2>RikChat Nearby</h2>
+    <p>Kenalan dengan orang di sekitarmu. Isi profil singkat dulu, langsung bisa mulai.</p>
+    <div class="field"><label>Nama kamu</label><input id="obName" placeholder="Contoh: Thoriq"></div>
+    <div class="field"><label>Jenis kelamin</label>
+      <div class="seg" id="obGender"><button data-g="Laki-laki" class="on">Laki-laki</button><button data-g="Perempuan">Perempuan</button></div>
+    </div>
+    <div class="field"><label>Kota</label>
+      <select id="obCity"><option>Temanggung</option><option>Parakan</option><option>Magelang</option><option>Wonosobo</option><option>Semarang</option><option>Yogyakarta</option></select>
+    </div>
+    <button class="primary" id="obStart">Mulai Kenalan</button>
+    <p style="font-size:12.5px;margin:16px 4px 0">Demo tanpa kata sandi. Data hanya tersimpan di perangkat ini.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ICONS={
+chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+comment:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+back:'<path d="m15 18-6-6 6-6"/>',
+more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+coffee:'<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+mountain:'<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'};
+const icon=(n,fill)=>`<svg viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+const GRADS=[['#00c6ff','#0072ff'],['#ff7eb6','#ff2d92'],['#a18cd1','#7b2ff7'],['#43e97b','#0ba360'],['#f6d365','#fda085'],['#667eea','#764ba2'],['#89f7fe','#66a6ff'],['#fbc2eb','#a6c1ee'],['#fddb92','#d1fdff'],['#cd9cf2','#f6f3ff'],['#ff9a9e','#fecfef'],['#84fab0','#8fd3f4']];
+const PEOPLE=[
+{id:'p1',name:'Salsa',age:22,gender:'Perempuan',city:'Temanggung',dist:0.4,online:true,bio:'Suka kopi pagi dan jalan sore keliling alun-alun.',tag:'Kopi'},
+{id:'p2',name:'Rizky',age:25,gender:'Laki-laki',city:'Parakan',dist:1.2,online:true,bio:'Anak motor, suka touring tipis-tipis ke Dieng.',tag:'Touring'},
+{id:'p3',name:'Nabila',age:21,gender:'Perempuan',city:'Temanggung',dist:0.8,online:true,bio:'Mahasiswa, suka fotografi dan kulineran.',tag:'Fotografi'},
+{id:'p4',name:'Bagas',age:27,gender:'Laki-laki',city:'Magelang',dist:3.5,online:false,bio:'Kerja di konter HP, siap bantu rekomendasi HP.',tag:'Teknologi'},
+{id:'p5',name:'Intan',age:24,gender:'Perempuan',city:'Wonosobo',dist:5.1,online:true,bio:'Pecinta alam, sering naik gunung pas weekend.',tag:'Alam'},
+{id:'p6',name:'Fajar',age:23,gender:'Laki-laki',city:'Temanggung',dist:1.9,online:false,bio:'Main futsal tiap Jumat malam, ayo gabung.',tag:'Olahraga'},
+{id:'p7',name:'Dewi',age:26,gender:'Perempuan',city:'Parakan',dist:2.4,online:true,bio:'Guru muda, suka baca novel dan masak.',tag:'Kuliner'},
+{id:'p8',name:'Andika',age:28,gender:'Laki-laki',city:'Temanggung',dist:0.6,online:true,bio:'Barista part-time, penikmat musik akustik.',tag:'Musik'},
+{id:'p9',name:'Putri',age:20,gender:'Perempuan',city:'Magelang',dist:4.2,online:false,bio:'Suka skincare, makeup, dan konten lucu.',tag:'Kecantikan'},
+{id:'p10',name:'Yoga',age:26,gender:'Laki-laki',city:'Wonosobo',dist:6.0,online:true,bio:'Fotografer lepas, hunting sunrise tiap minggu.',tag:'Fotografi'},
+{id:'p11',name:'Ayu',age:23,gender:'Perempuan',city:'Temanggung',dist:1.5,online:true,bio:'Penyuka kucing dan drama Korea.',tag:'Film'},
+{id:'p12',name:'Dimas',age:24,gender:'Laki-laki',city:'Parakan',dist:2.9,online:false,bio:'Gamer santai, mabar Mobile Legends gas.',tag:'Game'}];
+const MOMENTS=[
+{id:'m1',pid:'p5',time:'12 menit lalu',text:'Sunrise di atas awan pagi ini luar biasa. Ada yang mau ikut trip berikutnya?',icon:'mountain',grad:['#f6d365','#fda085'],likes:48,comments:[{by:'Rizky',text:'Gas, kabari ya!'}]},
+{id:'m2',pid:'p1',time:'38 menit lalu',text:'Kopi susu gula aren favoritku di Temanggung. Rekomendasi tempat ngopi lain dong.',icon:'coffee',grad:['#cd9cf2','#a18cd1'],likes:32,comments:[]},
+{id:'m3',pid:'p8',time:'1 jam lalu',text:'Latihan akustik sore ini di taman. Yang mau request lagu, tulis di komentar.',icon:'music',grad:['#89f7fe','#66a6ff'],likes:21,comments:[{by:'Ayu',text:'Request lagu galau dong'}]},
+{id:'m4',pid:'p3',time:'2 jam lalu',text:'Hasil hunting foto sore ini, cahaya golden hour memang tidak pernah gagal.',icon:'camera',grad:['#ff9a9e','#fecfef'],likes:57,comments:[]}];
+const REPLIES=['Halo juga! Senang kenalan.','Wah, dekat ya kita. Lagi di mana sekarang?','Seru nih. Kamu biasanya nongkrong di mana?','Haha iya, aku juga baru buka aplikasi ini.','Boleh, cerita dong tentang dirimu.','Oke siap, nanti lanjut lagi ya.'];
+let S;
+try{S=JSON.parse(localStorage.getItem('rikchat-nearby-v1'))||{}}catch(e){S={}}
+S.profile=S.profile||null;S.chats=S.chats||{};S.blocked=S.blocked||[];S.likes=S.likes||{};S.myComments=S.myComments||{};
+S.settings=S.settings||{visible:true,notif:true,nearby:true};
+if(!Object.keys(S.chats).length){
+  S.chats={p1:{unread:2,msgs:[{from:'them',text:'Halo! Kamu juga di Temanggung ya?',t:Date.now()-36e5},{from:'them',text:'Salam kenal, aku Salsa.',t:Date.now()-35e5}]},
+  p3:{unread:1,msgs:[{from:'them',text:'Hai, foto profilmu bagus.',t:Date.now()-72e5}]},
+  p8:{unread:0,msgs:[{from:'me',text:'Bro, nanti sore ngopi di mana?',t:Date.now()-864e5},{from:'them',text:'Di taman aja, jam 4 ya.',t:Date.now()-863e5}]}};
+}
+const save=()=>localStorage.setItem('rikchat-nearby-v1',JSON.stringify(S));
+const person=id=>PEOPLE.find(p=>p.id===id);
+const grad=id=>{const g=GRADS[(parseInt(id.slice(1))-1)%GRADS.length];return `linear-gradient(135deg,${g[0]},${g[1]})`};
+const ava=(p,size)=>`<div class="ava" style="background:${grad(p.id)}">${p.name[0]}<span class="dot ${p.online?'':'off'}"></span></div>`;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2600)}
+$('#logo1').innerHTML=icon('chat');$('#logo1').style.color='#fff';
+$('#logo2').innerHTML=icon('chat');$('#logo2').style.color='#fff';
+$('#bellBtn').innerHTML=icon('bell');$('#searchIcon').innerHTML=icon('search');
+$('#roomBack').innerHTML=icon('back');$('#roomMore').innerHTML=icon('more');$('#sendBtn').innerHTML=icon('send');
+$('#bellBtn').onclick=()=>toast('Tidak ada notifikasi baru');
+
+/* Tabs */
+const TABS=[['nearby','pin','Sekitar'],['chats','chat','Chat'],['discover','compass','Temukan'],['profile','user','Profil']];
+function unreadTotal(){return Object.values(S.chats).reduce((a,c)=>a+(c.unread||0),0)}
+function renderTabs(active){
+  $('#tabbar').innerHTML=TABS.map(([id,ic,label])=>`<button class="tab ${id===active?'on':''}" data-tab="${id}">${icon(ic)}${label}${id==='chats'&&unreadTotal()?`<span class="badge">${unreadTotal()}</span>`:''}</button>`).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+}
+function show(tab){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  $('#view-'+tab).classList.add('on');renderTabs(tab);window.scrollTo({top:0,behavior:'smooth'});
+  if(tab==='chats')renderChats();if(tab==='profile')renderProfile();
+}
+
+/* Nearby */
+let filter='all';
+function renderNearby(){
+  const q=$('#searchInput').value.trim().toLowerCase();
+  const list=PEOPLE.filter(p=>!S.blocked.includes(p.id))
+    .filter(p=>filter==='all'||p.gender===filter||(filter==='online'&&p.online))
+    .filter(p=>!q||p.name.toLowerCase().includes(q)||p.city.toLowerCase().includes(q))
+    .sort((a,b)=>a.dist-b.dist);
+  $('#peopleGrid').innerHTML=list.length?list.map(p=>`
+    <button class="card glass" data-person="${p.id}">${ava(p)}
+      <h3>${p.name}, ${p.age}</h3>
+      <div class="meta">${icon('pin')} ${String(p.dist).replace('.',',')} km · ${p.city}</div>
+      <div class="bio">${p.bio}</div><span class="tag">${p.online?'Online sekarang':p.tag}</span>
+    </button>`).join('')
+    :'<div class="empty glass" style="grid-column:1/-1">Tidak ada orang yang cocok.<br>Coba ubah filter atau kata pencarian.</div>';
+  document.querySelectorAll('[data-person]').forEach(c=>c.onclick=()=>openSheet(c.dataset.person));
+}
+$('#searchInput').addEventListener('input',renderNearby);
+document.querySelectorAll('#filterChips .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#filterChips .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');filter=c.dataset.f;renderNearby();
+});
+
+/* Profile sheet */
+let sheetId=null;
+function openSheet(id){
+  sheetId=id;const p=person(id);
+  $('#sheetBox').innerHTML=`<div class="grab"></div>${ava(p)}
+    <h2>${p.name}, ${p.age}</h2>
+    <p class="center">${p.gender} · ${p.city} · ${String(p.dist).replace('.',',')} km dari kamu<br>${p.online?'Sedang online sekarang':'Terakhir aktif beberapa jam lalu'}<br><br>${p.bio}</p>
+    <button class="primary" id="sheetChat">Mulai Chat</button>
+    <div class="two"><button id="sheetReport">Laporkan</button><button class="danger" id="sheetBlock">Blokir</button></div>`;
+  $('#sheetOverlay').classList.add('on');
+  $('#sheetChat').onclick=()=>{closeSheet();openRoom(id)};
+  $('#sheetReport').onclick=()=>{closeSheet();toast('Laporan terkirim. Terima kasih sudah menjaga keamanan.')};
+  $('#sheetBlock').onclick=()=>{S.blocked.push(id);save();closeSheet();renderNearby();renderChats();toast(p.name+' diblokir. Ia tidak akan muncul lagi.')};
+}
+function closeSheet(){$('#sheetOverlay').classList.remove('on')}
+$('#sheetOverlay').addEventListener('click',e=>{if(e.target.id==='sheetOverlay')closeSheet()});
+
+/* Chat */
+let roomId=null,replyIdx=0;
+function fmtTime(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')}
+function renderChats(){
+  const rows=Object.entries(S.chats).filter(([id])=>!S.blocked.includes(id)&&person(id))
+    .sort((a,b)=>((b[1].msgs.at(-1)||{}).t||0)-((a[1].msgs.at(-1)||{}).t||0));
+  $('#chatList').innerHTML=rows.length?rows.map(([id,c])=>{const p=person(id),last=c.msgs.at(-1);
+    return `<button class="chatrow glass" data-chat="${id}">${ava(p)}
+      <span class="grow"><h3>${p.name}<time>${last?fmtTime(last.t):''}</time></h3>
+      <p>${last?esc(last.text):'Mulai obrolan'}</p></span>
+      ${c.unread?`<span class="badge">${c.unread}</span>`:''}</button>`}).join('')
+    :'<div class="empty glass">Belum ada obrolan.<br>Buka tab Sekitar dan sapa seseorang.</div>';
+  document.querySelectorAll('[data-chat]').forEach(r=>r.onclick=()=>openRoom(r.dataset.chat));
+}
+function renderMsgs(){
+  const c=S.chats[roomId]||{msgs:[]};
+  document.querySelectorAll('#msgs .msg').forEach(m=>m.remove());
+  const typing=$('#typing');
+  c.msgs.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.from==='me'?'me':'them');
+    d.innerHTML=esc(m.text)+`<time>${fmtTime(m.t)}</time>`;$('#msgs').insertBefore(d,typing)});
+  $('#msgs').scrollTop=$('#msgs').scrollHeight;
+}
+function openRoom(id){
+  roomId=id;const p=person(id);
+  if(!S.chats[id])S.chats[id]={unread:0,msgs:[]};
+  S.chats[id].unread=0;save();
+  $('#roomAva').innerHTML=ava(p);$('#roomName').textContent=p.name;
+  $('#roomStatus').textContent=p.online?'Online sekarang':p.city+' · '+String(p.dist).replace('.',',')+' km';
+  $('#room').classList.add('on');renderMsgs();renderTabs('chats');
+  setTimeout(()=>$('#msgInput').focus(),350);
+}
+$('#roomBack').onclick=()=>{$('#room').classList.remove('on');roomId=null;renderChats();show('chats')};
+$('#roomMore').onclick=()=>{if(roomId)openSheet(roomId)};
+$('#composer').addEventListener('submit',e=>{
+  e.preventDefault();const input=$('#msgInput'),text=input.value.trim();if(!text||!roomId)return;
+  input.value='';const id=roomId;
+  S.chats[id].msgs.push({from:'me',text,t:Date.now()});save();renderMsgs();
+  setTimeout(()=>{if(roomId===id){$('#typing').classList.add('on');$('#msgs').scrollTop=$('#msgs').scrollHeight}},700);
+  setTimeout(()=>{
+    $('#typing').classList.remove('on');
+    S.chats[id].msgs.push({from:'them',text:REPLIES[replyIdx++%REPLIES.length],t:Date.now()});save();
+    if(roomId===id)renderMsgs();else{S.chats[id].unread=(S.chats[id].unread||0)+1;save();renderTabs('nearby');toast('Pesan baru dari '+person(id).name)}
+  },2100);
+});
+
+/* Moments */
+function renderMoments(){
+  $('#moments').innerHTML=MOMENTS.filter(m=>!S.blocked.includes(m.pid)).map(m=>{const p=person(m.pid);
+    const liked=!!S.likes[m.id],comments=[...m.comments,...(S.myComments[m.id]||[])];
+    return `<article class="moment glass">
+      <div class="mhead">${ava(p)}<div><h3>${p.name}</h3><span>${p.city} · ${m.time}</span></div></div>
+      <p class="mtext">${m.text}</p>
+      <div class="mmedia" style="background:linear-gradient(135deg,${m.grad[0]},${m.grad[1]})">${icon(m.icon)}</div>
+      <div class="mactions">
+        <button class="abtn ${liked?'liked':''}" data-like="${m.id}">${icon('heart',liked)} ${m.likes+(liked?1:0)}</button>
+        <button class="abtn" data-focus="${m.id}">${icon('comment')} ${comments.length}</button>
+        <button class="abtn" data-chatgo="${p.id}">${icon('chat')} Chat</button>
+      </div>
+      <div class="comments">${comments.map(c=>`<div class="comment"><b>${esc(c.by)}</b> ${esc(c.text)}</div>`).join('')}</div>
+      <form class="cform" data-comment="${m.id}"><input placeholder="Tulis komentar" autocomplete="off"><button class="sendbtn" type="submit" aria-label="Kirim komentar">${icon('send')}</button></form>
+    </article>`}).join('');
+  document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const id=b.dataset.like;S.likes[id]=!S.likes[id];save();renderMoments()});
+  document.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{const f=document.querySelector(`[data-comment="${b.dataset.focus}"] input`);if(f)f.focus()});
+  document.querySelectorAll('[data-chatgo]').forEach(b=>b.onclick=()=>openRoom(b.dataset.chatgo));
+  document.querySelectorAll('[data-comment]').forEach(f=>f.addEventListener('submit',e=>{
+    e.preventDefault();const input=f.querySelector('input'),text=input.value.trim();if(!text)return;
+    const id=f.dataset.comment;S.myComments[id]=S.myComments[id]||[];
+    S.myComments[id].push({by:(S.profile||{}).name||'Kamu',text});save();renderMoments();toast('Komentar terkirim');
+  }));
+}
+
+/* Profile + settings */
+function renderProfile(){
+  const pr=S.profile||{name:'Tamu',gender:'Laki-laki',city:'Temanggung',bio:'Halo, salam kenal!'};
+  $('#myCard').innerHTML=`<div class="ava" style="background:linear-gradient(135deg,#00c6ff,#7b2ff7)">${esc(pr.name[0]||'T')}<span class="dot"></span></div>
+    <h2>${esc(pr.name)}</h2><p>${pr.gender} · ${esc(pr.city)}<br>${esc(pr.bio||'')}</p>
+    <div class="stats"><div><b>${Object.keys(S.chats).length}</b><span>Obrolan</span></div><div><b>${Object.values(S.likes).filter(Boolean).length}</b><span>Disukai</span></div><div><b>${S.blocked.length}</b><span>Diblokir</span></div></div>`;
+  $('#editName').value=pr.name;$('#editCity').value=pr.city;$('#editBio').value=pr.bio||'';
+  const rows=[['visible','Tampilkan saya di Sekitar','Orang lain bisa menemukan profilmu'],
+    ['notif','Notifikasi pesan','Beri tahu saat ada pesan baru'],
+    ['nearby','Lokasi perkiraan','Tampilkan jarak ke orang lain']];
+  $('#settingsGroup').innerHTML=rows.map(([k,t,d])=>`<div class="row"><span>${t}<small>${d}</small></span>
+    <button class="switch ${S.settings[k]?'on':''}" data-set="${k}" aria-label="${t}"></button></div>`).join('');
+  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const k=b.dataset.set;S.settings[k]=!S.settings[k];save();renderProfile();toast('Pengaturan disimpan')});
+  $('#locPill').innerHTML=icon('pin')+' '+esc(pr.city)+' · radius 10 km';
+}
+$('#saveProfile').onclick=()=>{
+  const name=$('#editName').value.trim();if(!name){toast('Nama tidak boleh kosong');return}
+  S.profile={...S.profile,name,city:$('#editCity').value.trim()||'Temanggung',bio:$('#editBio').value.trim()};
+  save();renderProfile();toast('Profil tersimpan');
+};
+$('#resetBtn').onclick=()=>{localStorage.removeItem('rikchat-nearby-v1');location.reload()};
+
+/* Onboarding */
+let obGender='Laki-laki';
+document.querySelectorAll('#obGender button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#obGender button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');obGender=b.dataset.g;
+});
+$('#obStart').onclick=()=>{
+  const name=$('#obName').value.trim();if(!name){toast('Isi nama kamu dulu ya');$('#obName').focus();return}
+  S.profile={name,gender:obGender,city:$('#obCity').value,bio:'Halo, salam kenal!'};save();
+  $('#onboard').classList.remove('on');renderProfile();toast('Selamat datang, '+name+'!');
+};
+if(location.hash==='#demo'&&!S.profile){S.profile={name:'Thoriq',gender:'Laki-laki',city:'Temanggung',bio:'Halo, salam kenal!'};save()}
+if(!S.profile)$('#onboard').classList.add('on');
+
+renderNearby();renderChats();renderMoments();renderProfile();renderTabs('nearby');
+</script>
+</body>
+</html>
