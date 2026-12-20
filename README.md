@@ -1,7 +1,9 @@
 # RikChat Nearby
 
-Aplikasi chat web gaya iOS clear glass: temukan orang di sekitar, ngobrol, dan lihat momen mereka.
+Aplikasi chat web gaya iOS clear (bening putih, tanpa gradien): temukan orang nyata di sekitar, ngobrol, lihat momen, foto profil, notifikasi, dan pemberitahuan update.
+
+Live: https://rikchat-nearby.vercel.app
 
 Oleh Thoriq Ichsani — Temanggung, Jawa Tengah, Indonesia.
 
-Versi demo: pengguna di sekitar adalah contoh simulasi, data tersimpan lokal di perangkat (localStorage).
+Backend nyata (akun, sekitar, chat, momen, foto profil, notifikasi) di `api/nearby.js` project Rik Free Chat, namespace `nearby:` terpisah.
